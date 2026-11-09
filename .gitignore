@@ -10,3 +10,12 @@ node_modules
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# === 构建产物 / 运行时垃圾 (本地瘦身基线追加, 2026-11-09) ===
+# Core dumps (如 docker_env/files/backend/core.1044)
+core.*
+# 压缩包 / 源码 tarball (Python-3.9.16.tgz / 0.18.0.tar.gz 等; 注意 web_base/Dockerfile 依赖 Python-3.9.16.tgz, 需改 Dockerfile 改为下载)
+*.tgz
+*.tar.gz
+# 前端 source map (dist / drf-yasg / swagger-ui 等构建产物)
+*.map
