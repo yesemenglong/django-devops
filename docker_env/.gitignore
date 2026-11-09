@@ -1,0 +1,6 @@
+.idea
+logs
+files/mysql/*
+/mysql/logs
+/django/logs
+files/redis/*
