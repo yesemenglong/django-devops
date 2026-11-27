@@ -77,8 +77,9 @@ def minion_list():
                 except Exception as e:
                     pass
                 try:
-                    ip = value.get('network')[0]
-                    os = value.get('os') + value.get('osrelease')
+                    network = value.get('network') or []
+                    ip = network[0] if len(network) > 0 else (value.get('ipv4') or [None])[0]
+                    os = (value.get('os') or '') + (value.get('osrelease') or '')
                     saltversion = value.get('saltversion')
                     sn = value.get('serialnumber')
                     cpu_num = value.get('num_cpus')
@@ -90,7 +91,7 @@ def minion_list():
                     mac_addr = value.get('hwaddr_interfaces')
                     localhost = value.get('localhost')
                     mem_total = value.get('mem_total')
-                    do_main = value.get('network')[1]
+                    do_main = network[1] if len(network) > 1 else value.get('fqdn')
                 except Exception as e:
                     updated_values = {'minion_id': key, 'minion_status': '异常',
                                       'update_time': datetime.datetime.now()}

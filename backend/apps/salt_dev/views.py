@@ -592,7 +592,7 @@ class SaltExeViewSet(mixins.CreateModelMixin, viewsets.GenericViewSet):
 
     def create(self, request, *args, **kwargs):
         client = request.data.get('client')
-        arg = request.data.get('arg')
+        arg = request.data.get('arg') or []
         tgt = request.data.get('tgt')
         tgt_type = request.data.get('tgt_type')
         fun = request.data.get('fun')

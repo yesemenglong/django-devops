@@ -19,3 +19,10 @@ core.*
 *.tar.gz
 # 前端 source map (dist / drf-yasg / swagger-ui 等构建产物)
 *.map
+
+# === 部署目录（2026-11-27） ===
+deploy/data/
+deploy/dist/
+deploy/_removed_views/
+deploy/.env
+.workbuddy/

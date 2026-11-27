@@ -299,7 +299,7 @@ class BatchBeployViewSet(mixins.CreateModelMixin, viewsets.GenericViewSet):
                 domain = minionList.get(minion_id=i.minion_id).do_main
                 try:
                     # 写入pillar中的zones
-                    data = {'name': name, 'ip': ip, 'host': i.minion_id.minion_id, 'db': "192.168.123.132", 'id': id}
+                    data = {'name': name, 'ip': ip, 'host': i.minion_id.minion_id, 'db': "192.168.52.135", 'id': id}
                     yamls.update_yaml('create', i.zone_id, data)
                 except Exception as e:
                     yamls.update_yaml('delete', i.zone_id)

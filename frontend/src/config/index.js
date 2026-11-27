@@ -1,5 +1,5 @@
 //API DOMAIN
-const API_DOMAIN = process.env.NODE_ENV === 'development' ? "192.168.123.130:8090" : "django-vue3-lyadmin.lybbn.cn"
+const API_DOMAIN = process.env.NODE_ENV === 'development' ? "192.168.52.135:8090" : "192.168.52.135:8088"
 //lyadmin系统配置
 module.exports = {
 
@@ -7,7 +7,7 @@ module.exports = {
     API_DOMAIN : API_DOMAIN,
 
     //接口地址
-    API_URL : process.env.NODE_ENV === 'development' ? "http://"+ API_DOMAIN +"/api/" : "https://"+ API_DOMAIN +"/api/",
+    API_URL : process.env.NODE_ENV === 'development' ? "http://"+ API_DOMAIN +"/api/" : "/api/",
 
     //标题
     APP_TITLE : "django-vue-lyadmin后台管理系统",
