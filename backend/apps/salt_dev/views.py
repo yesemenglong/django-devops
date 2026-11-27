@@ -1,5 +1,8 @@
 import datetime
+import re
 import requests
+from django.conf import settings
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from .models import SaltKeyList, MinionList, SaltCmdInfo
 from . import serializers
@@ -579,6 +582,9 @@ class SaltCmdCmdleListViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
 
 
 # --- salt命令执行 ---
+SALT_FUN_PATTERN = re.compile(r'^[a-zA-Z_][a-zA-Z0-9_.]*$')
+
+
 class SaltExeViewSet(mixins.CreateModelMixin, viewsets.GenericViewSet):
     """
     salt命令执行操作
@@ -589,6 +595,7 @@ class SaltExeViewSet(mixins.CreateModelMixin, viewsets.GenericViewSet):
 
     """
     serializer_class = serializers.SaltExeSerializer
+    permission_classes = [IsAuthenticated]
 
     def create(self, request, *args, **kwargs):
         client = request.data.get('client')
@@ -596,6 +603,16 @@ class SaltExeViewSet(mixins.CreateModelMixin, viewsets.GenericViewSet):
         tgt = request.data.get('tgt')
         tgt_type = request.data.get('tgt_type')
         fun = request.data.get('fun')
+
+        # 入参校验：客户端类型 / 模块名格式 / 可选模块白名单，防止越权模块与参数注入
+        allowed_clients = getattr(settings, 'SALT_EXE_CLIENT_WHITELIST', ['local', 'local_async', 'runner'])
+        if client not in allowed_clients:
+            return Response({'results': '非法的 client 参数', 'status': False}, status=400)
+        if not fun or not SALT_FUN_PATTERN.match(str(fun)):
+            return Response({'results': '非法的 fun 参数', 'status': False}, status=400)
+        whitelist = getattr(settings, 'SALT_EXE_FUN_WHITELIST', [])
+        if whitelist and fun not in whitelist:
+            return Response({'results': 'fun 不在允许的白名单内', 'status': False}, status=403)
 
         try:
             if client != 'runner':

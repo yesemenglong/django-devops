@@ -26,3 +26,7 @@ deploy/dist/
 deploy/_removed_views/
 deploy/.env
 .workbuddy/
+
+# === 带明文口令的本地配置（2026-11-27 移出版本控制，模板见 admin_conf.ini.example） ===
+backend/application/admin_conf.ini
+deploy/build/backend/application/admin_conf.ini

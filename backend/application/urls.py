@@ -71,7 +71,8 @@ urlpatterns = [
     path('api/monitor/', include('lymonitor.urls')),
     path('api/terminal/', include('lywebsocket.urls')),
     path('api/token/', LoginView.as_view(), name='token_obtain_pair'),
-    path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    # 刷新令牌本身即凭证，不能依赖 access token，必须显式放行
+    path('api/token/refresh/', TokenRefreshView.as_view(permission_classes=()), name='token_refresh'),
     # path('api/captcha/', CaptchaView.as_view()),
 
     # 管理后台其他自定义接口

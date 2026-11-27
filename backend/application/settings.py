@@ -33,10 +33,15 @@ sys.path.insert(1, os.path.join(BASE_DIR, 'extra_apps'))
 # See https://docs.djangoproject.com/en/3.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-n=x1q3sl^3va9tb&ty$p1b+kob@eb%wh0bn&8yj&!bp05201314'
+# 生产环境请通过环境变量 DJANGO_SECRET_KEY 注入；下面仅为本地开发兜底值
+SECRET_KEY = os.environ.get(
+    'DJANGO_SECRET_KEY',
+    'django-insecure-n=x1q3sl^3va9tb&ty$p1b+kob@eb%wh0bn&8yj&!bp05201314',
+)
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = locals().get("DEBUG", True)
+# 默认关闭 DEBUG，需要调试时设置 DJANGO_DEBUG=1
+DEBUG = os.environ.get('DJANGO_DEBUG', 'False').lower() in ('1', 'true', 'yes', 'on')
 
 ALLOWED_HOSTS = ["*"]
 
@@ -496,9 +501,8 @@ REST_FRAMEWORK = {
         'rest_framework.authentication.SessionAuthentication',
     ),
     'DEFAULT_PERMISSION_CLASSES': (
-        # 'rest_framework.permissions.IsAuthenticated',
-        # 不限制访问用下面这个,默认不设置就是这个了
-        'rest_framework.permissions.AllowAny',
+        # 默认要求登录；公开接口（登录、刷新、文档）在各自视图显式放行
+        'rest_framework.permissions.IsAuthenticated',
     ),
     # 限速设置
     # 'DEFAULT_THROTTLE_CLASSES': (
@@ -634,3 +638,15 @@ API_MODEL_MAP = {
 # https://docs.djangoproject.com/en/3.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# ---------------------------------------------------------------------------
+# Salt 执行模块白名单
+# 留空 = 只要求登录 + fun 格式校验（兼容运维执行任意 salt 模块的场景）
+# 需要收紧时用环境变量注入，例如 SALT_EXE_FUN_WHITELIST="test.ping,cmd.run,grains.items"
+# ---------------------------------------------------------------------------
+SALT_EXE_FUN_WHITELIST = [
+    x.strip() for x in os.environ.get('SALT_EXE_FUN_WHITELIST', '').split(',') if x.strip()
+]
+
+# salt 客户端类型白名单（runner 具备较高权限，默认开放以便 key 管理等操作）
+SALT_EXE_CLIENT_WHITELIST = ['local', 'local_async', 'runner']

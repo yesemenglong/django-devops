@@ -41,6 +41,11 @@ class TerminalConsumer(WebsocketConsumer):
 
     # websocket建立连接时执行方法
     def connect(self):
+        # 未通过 JWT 认证的连接直接拒绝，避免匿名用户拿到宿主机 shell
+        user = self.scope.get('user')
+        if not user or not getattr(user, 'is_authenticated', False):
+            self.close()
+            return
         # self.scope["query_string"].decode() 获取websocket中传递的参数
         # print(self.scope["query_string"].decode())
         params = self.scope["query_string"].decode()
@@ -48,9 +53,11 @@ class TerminalConsumer(WebsocketConsumer):
         self.id = dict_params.get('id',None)
         if not self.id:
             self.close()
+            return
         self.ssh_info = get_host_info(self.id)
         if not self.ssh_info:
             self.close()
+            return
         # 接受所有websocket请求,自定义Sec-WebSocket-Protocol头部返回时也要加上
         self.accept("JWTLYADMIN")
         self.initssh()

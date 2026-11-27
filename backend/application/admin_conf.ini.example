@@ -1,22 +1,22 @@
 [global]
 # 全局配置
 # salt-api地址
-SITE_SALT_API_URL = https://192.168.52.135:8080
+SITE_SALT_API_URL = https://<服务器IP>:8080
 # salt-api用户
 SITE_SALT_API_NAME = saltapi
 # salt-api密码
-SITE_SALT_API_PWD = 123456
+SITE_SALT_API_PWD = <salt-api密码>
 # salt-api的token，不需要填写
 SITE_SALT_API_TOKEN =
 # salt服务端安装的minion的id，服务端也要安装一下minion，有很多用到的时候
-SITE_SALT_MASTER = 192.168.52.135-master
+SITE_SALT_MASTER = <服务器IP>-master
 # salt服务端IP，salt-ssh等调用
-SITE_SALT_MASTER_IP = 192.168.52.135
+SITE_SALT_MASTER_IP = <服务器IP>
 # web端宿主机的minion id
-SITE_WEB_MINION = 192.168.52.135-master
+SITE_WEB_MINION = <服务器IP>-master
 # rsync服务端的宿主机minion id，发布系统的检出文件存放在rsync服务器里，如rsync服务是在master机子上salt自带的同步才能用，为了
 # 解耦发布系统取消salt同步只保留rsync同步
-SITE_RSYNC_MINION = 192.168.52.135-master
+SITE_RSYNC_MINION = <服务器IP>-master
 # 发布系统中随机生成svn/git目录的路径和名字前缀，这里是xiaopgg作为前缀嘿嘿
 # 在views.py里后面加上当前时间来组成完整的目录路径，千万别出现中文因为py2版salt中文支持不好，出现中文后同步文件时目录可以同步文件不同步过去反而全被删除！！
 SITE_BASE_CO_PATH = /data/xpgg_co/xpgg
@@ -26,10 +26,10 @@ SITE_BASE_CO_SYMLINK_PATH = /data/xpgg_symlink/
 # 文件服务使用的临时目录
 SITE_BASE_TMP_PATH = /data/xpgg_tmp/
 # 文件服务器rsync的内网ip和端口
-SITE_RSYNC_IP = 192.168.52.135
+SITE_RSYNC_IP = <服务器IP>
 SITE_RSYNC_PORT = 873
 # web服务器rsync的内网ip和端口,如果rsync服务器和web服务器不是同一台，则web服务器也需要开启rsync的daemon用来给文件服务的上传更新使用
-SITE_WEB_RSYNC_IP = 192.168.52.135
+SITE_WEB_RSYNC_IP = <服务器IP>
 SITE_WEB_RSYNC_PORT = 873
 # 限制上传更新等文件最大值
 SITE_MAX_FILE_SIZE = 5242880
@@ -46,7 +46,7 @@ SERVER_LIST_PATH = /data/ProjectDM/group/
 # server_list 
 SERVER_LIST_NAME = server_list.json
 # 游戏服数据库地址
-GAME_DATABASE_IP = 192.168.52.135
+GAME_DATABASE_IP = <服务器IP>
 # 游戏 dm/pm
 GAME_NAME = dm
 # 游戏服进程数
@@ -56,7 +56,7 @@ GAME_PROCESS = 4
 # IP
 REDIS_HOST_NAME = 172.19.19.20
 # 密码
-REDIS_PASSWORD = 123456
+REDIS_PASSWORD = <redis密码>
 # 端口
 REDIS_PORT = 6379
 
@@ -67,7 +67,7 @@ MYSQL_HOST_NAME = 172.19.19.30
 # 用户
 MYSQL_USER = root
 # 密码
-MYSQL_PASSWORD = 123456
+MYSQL_PASSWORD = <mysql密码>
 # 数据库名
 MYSQL_DB_NAME = test
 # 端口

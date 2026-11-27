@@ -320,4 +320,6 @@ class JwtAuthMiddleware(BaseMiddleware):
         return await super().__call__(scope, receive, send)
 
 def JwtAuthMiddlewareStack(inner):
-    return JwtAuthMiddleware(AuthMiddlewareStack(inner))
+    # 注意顺序：AuthMiddlewareStack 会覆盖 scope["user"]，必须在外层，
+    # 让内层 JwtAuthMiddleware 最后写入真实用户，否则 WS 里拿到的是匿名用户
+    return AuthMiddlewareStack(JwtAuthMiddleware(inner))

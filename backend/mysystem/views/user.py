@@ -115,9 +115,13 @@ class UserViewSet(CustomModelViewSet):
         return SuccessResponse(data=result,msg="获取成功")
 
     def update_user_info(self,request):
-        """修改当前用户信息"""
+        """修改当前用户信息（字段白名单，禁止借此改密码、角色、状态等敏感字段）"""
         user = request.user
-        Users.objects.filter(id=user.id).update(**request.data)
+        allowed_fields = ('name', 'mobile', 'gender', 'email')
+        data = {key: value for key, value in request.data.items() if key in allowed_fields}
+        if not data:
+            return ErrorResponse(msg="没有可更新的字段")
+        Users.objects.filter(id=user.id).update(**data)
         return SuccessResponse(data=None, msg="修改成功")
 
 
